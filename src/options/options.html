@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>学习助手 - 设置</title>
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { max-width: 600px; margin: 28px auto; padding: 0 20px 48px; font: 13px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #1F2937; }
+    h1 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    h2 { font-size: 14px; margin-top: 20px; }
+    .muted { color: #6B7280; font-size: 12px; }
+    .hint { font-size: 12px; color: #6B7280; margin: 2px 0 0; }
+    fieldset { border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 16px 14px; margin-top: 16px; }
+    legend { font-weight: 600; padding: 0 6px; font-size: 13px; }
+    label { display: block; margin-top: 10px; font-weight: 500; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea { font: inherit; width: 100%; padding: 6px 10px; border: 1px solid #D1D5DB; border-radius: 6px; margin-top: 4px; background: transparent; color: inherit; }
+    .check, .ck { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 400; }
+    .check input, .ck input { width: auto; }
+    button { font: inherit; padding: 7px 16px; border-radius: 6px; border: 1px solid #4F46E5; background: #4F46E5; color: #fff; cursor: pointer; margin-top: 12px; }
+    button.ghost { background: transparent; color: inherit; border-color: #D1D5DB; }
+    #save-tip, #xxt-saved { margin-left: 10px; color: #16A34A; font-size: 12px; visibility: hidden; }
+    .todo { color: #92400E; background: #FEF3C7; border-radius: 6px; padding: 2px 8px; font-size: 12px; margin-left: 6px; }
+    .tabs { display: flex; gap: 8px; margin: 16px 0 4px; }
+    .tabs button { flex: 1; margin: 0; background: #F3F4F6; color: inherit; border-color: #D1D5DB; padding: 8px; }
+    .tabs button.active { background: #4F46E5; color: #fff; border-color: #4F46E5; }
+  </style>
+</head>
+<body>
+  <h1>学习助手 · 设置</h1>
+  <p class="muted">雨课堂 + 学习通 合并版。监控与提醒可用；接口/登录过期请按提示重新登录对应站点。</p>
+
+  <div class="tabs">
+    <button data-tab="ykt" class="active">雨课堂</button>
+    <button data-tab="xxt">学习通</button>
+  </div>
+
+  <!-- ===================== 雨课堂设置 ===================== -->
+  <div id="pane-ykt">
+    <fieldset>
+      <legend>课程监视</legend>
+      <label>轮询间隔（分钟）</label>
+      <select id="monitor-interval">
+        <option value="0.5">0.5 分钟（30 秒，默认）</option>
+        <option value="1">1 分钟</option>
+        <option value="5">5 分钟</option>
+      </select>
+      <div class="check"><input type="checkbox" id="notify-lesson" /><label for="notify-lesson" style="margin:0;font-weight:400">课程开始时通知</label></div>
+      <div class="check"><input type="checkbox" id="notify-problem" /><label for="notify-problem" style="margin:0;font-weight:400">新题目解锁 / 延时时通知</label></div>
+      <div class="check"><input type="checkbox" id="notify-call" /><label for="notify-call" style="margin:0;font-weight:400">随机点名时通知</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>DeepSeek 自动答题 <span class="todo">P3 开发中</span></legend>
+      <label>API Key（仅存本地 chrome.storage.sync）</label>
+      <input type="password" id="deepseek-key" placeholder="sk-..." />
+      <label>模型</label>
+      <select id="deepseek-model">
+        <option value="deepseek-v4-flash">deepseek-v4-flash（快，限时随堂题）</option>
+        <option value="deepseek-v4-pro">deepseek-v4-pro（强，复杂计算题）</option>
+      </select>
+      <div class="check"><input type="checkbox" id="auto-answer" /><label for="auto-answer" style="margin:0;font-weight:400">开启自动答题</label></div>
+      <div class="check"><input type="checkbox" id="confirm-submit" /><label for="confirm-submit" style="margin:0;font-weight:400">提交前人工确认（推荐）</label></div>
+      <p class="muted" style="margin-top:6px;">硬规则：检测为「考试」的条目永不自动作答、只提醒，本设置无法覆盖。截止时间 ≤24 小时的作业按随堂小测处理（可答）。</p>
+      <label>交卷前随机延迟（秒，拟人化）</label>
+      <input type="text" id="answer-delay" value="5" />
+    </fieldset>
+
+    <fieldset>
+      <legend>自动签到</legend>
+      <div class="check"><input type="checkbox" id="auto-enter" /><label for="auto-enter" style="margin:0;font-weight:400">检测到开课自动进入课堂（默认开）</label></div>
+      <label>签到指纹（进课堂 URL 的 source 参数）</label>
+      <select id="checkin-source"></select>
+    </fieldset>
+
+    <fieldset>
+      <legend>作业提醒与提交 <span class="todo">提醒已实现 · 提交待 P3</span></legend>
+      <div class="check"><input type="checkbox" id="hw-lead-remind" /><label for="hw-lead-remind" style="margin:0;font-weight:400">截止前提前提醒</label></div>
+      <label>提前提醒（分钟）</label>
+      <input type="text" id="hw-lead-min" value="60" />
+      <div class="check"><input type="checkbox" id="hw-auto-submit" /><label for="hw-auto-submit" style="margin:0;font-weight:400">到提交窗口自动提交</label></div>
+      <label>提交窗口（截止前多少秒，默认 20）</label>
+      <input type="text" id="hw-submit-lead" value="20" />
+      <div class="check"><input type="checkbox" id="voice-alert" /><label for="voice-alert" style="margin:0;font-weight:400">语音播报提醒（浏览器 TTS，零依赖）</label></div>
+      <p class="muted" style="margin-top:6px;">策略：检测到作业<b>只提醒、绝不立即提交</b>；到提交窗口或你确认后才提交。考试永远不自动作答（硬规则，设置无法覆盖）。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>飞书秘书团推送</legend>
+      <div class="check"><input type="checkbox" id="feishu-enabled" /><label for="feishu-enabled" style="margin:0;font-weight:400">启用飞书推送</label></div>
+      <label>群自定义机器人 Webhook 地址</label>
+      <input type="text" id="feishu-webhook" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..." />
+      <div class="check"><input type="checkbox" id="feishu-errors" /><label for="feishu-errors" style="margin:0;font-weight:400">错误与接口漂移也推送到群里</label></div>
+      <p class="muted" style="margin-top:6px;">获取方式：飞书群「秘书团」→ 群设置 → 群机器人 → 添加机器人 → 自定义机器人 → 复制 Webhook 地址。</p>
+      <button type="button" id="test-feishu" style="margin-top:10px;">测试推送</button><span id="feishu-tip" class="muted"></span>
+    </fieldset>
+
+    <fieldset>
+      <legend>接口健康检查（动态抓包检查更新）</legend>
+      <div class="check"><input type="checkbox" id="drift-enabled" /><label for="drift-enabled" style="margin:0;font-weight:400">启用接口漂移检测</label></div>
+      <label>检查间隔（小时）</label>
+      <input type="text" id="drift-hours" value="6" />
+      <button type="button" id="run-health">立即检查</button>
+      <button type="button" id="reset-baseline">重置基线</button>
+      <span id="health-tip" class="muted"></span>
+      <p class="muted" style="margin-top:6px;">定期探测课程/在课/作业接口，结构与基线不一致时推送提醒；同时检测未识别的课堂事件类型（WS op）。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>错误日志 <span class="todo">容错</span></legend>
+      <div id="error-summary" class="muted">加载中…</div>
+      <div id="error-list" style="max-height:180px;overflow:auto;margin-top:8px;font:12px/1.5 ui-monospace,Consolas,monospace;"></div>
+      <button type="button" id="clear-errors">清空日志</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>秘书团中继（双向对话）</legend>
+      <div class="check"><input type="checkbox" id="relay-enabled" /><label for="relay-enabled" style="margin:0;font-weight:400">启用本机中继（在飞书群里发指令控制插件）</label></div>
+      <label>中继地址</label>
+      <input type="text" id="relay-url" value="http://127.0.0.1:8787" />
+      <button type="button" id="test-relay">测试连通</button><span id="relay-tip" class="muted"></span>
+      <p class="muted" style="margin-top:6px;">需先在本机运行 <code>node relay/relay.mjs</code>。开启后可在群里发：状态 / 作业 / 答案 &lt;题目id&gt; / 确认 &lt;题目id&gt; / 检查 / 错误 / 帮助。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>自治策略（风险分级）</legend>
+      <label>Agent 自主程度</label>
+      <select id="autonomy">
+        <option value="manual">谨慎：所有提交都要你确认</option>
+        <option value="balanced">平衡（推荐）：低风险自主，提交类先问</option>
+        <option value="auto">放手：除考试与高风险设置外自主提交</option>
+      </select>
+      <div class="check"><input type="checkbox" id="auto-submit-timed" /><label for="auto-submit-timed" style="margin:0;font-weight:400">限时题临近截止（≤25 秒）自动提交</label></div>
+      <p class="muted" style="margin-top:6px;">L0 只读 · L1 低风险自主执行；L2 提交类需你确认；L3 高风险必须确认，考试永不自动提交。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>位置模拟（川大江安校区）</legend>
+      <div class="check"><input type="checkbox" id="geo-enabled" /><label for="geo-enabled" style="margin:0;font-weight:400">启用经纬度模拟</label></div>
+      <label>预设地点（坐标为估算值，精确位置请在地图上点选）</label>
+      <select id="geo-preset"><option value="">— 自定义坐标 —</option></select>
+      <div id="geo-map" style="height:320px;border:1px solid #D1D5DB;border-radius:8px;margin-top:8px;"></div>
+      <p class="muted" style="margin-top:6px;">在地图上点击即可设定坐标；当前选择：<b id="geo-current">未选择</b></p>
+      <label>纬度 latitude</label>
+      <input type="text" id="geo-lat" value="30.557744" />
+      <label>经度 longitude</label>
+      <input type="text" id="geo-lng" value="104.004767" />
+      <label>精度 accuracy（米）</label>
+      <input type="text" id="geo-acc" value="20" />
+    </fieldset>
+
+    <fieldset>
+      <legend>课表与作业范围</legend>
+      <label>我的课表（一行一门，如：周一 08:00-09:40 高等数学）</label>
+      <textarea id="class-schedule" rows="6" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:8px;font:13px/1.6 inherit;"></textarea>
+      <label>Agent 自动做作业的范围</label>
+      <select id="hw-scope">
+        <option value="in_class">只做上课时间内的作业（推荐）</option>
+        <option value="all">全部作业都做</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>签到方式</legend>
+      <label>自动签到实现</label>
+      <select id="checkin-mode">
+        <option value="page">打开课堂页面（最稳，能听到课堂事件）</option>
+        <option value="api">仅调接口签到（轻量，不开标签页）</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>刷课（视频学习进度）<span class="todo">默认关闭</span></legend>
+      <div class="check"><input type="checkbox" id="study-enabled" /><label for="study-enabled" style="margin:0;font-weight:400">开启刷课（上报视频观看进度）</label></div>
+      <label>观看节奏</label>
+      <select id="study-pace">
+        <option value="normal">正常（按心跳间隔真实节奏）</option>
+        <option value="fast">加速（更快，但更可能被判异常）</option>
+      </select>
+      <label>心跳间隔（秒，默认 15）</label>
+      <input type="text" id="study-interval" value="15" />
+    </fieldset>
+
+    <button id="save">保存设置</button><span id="save-tip">已保存</span>
+  </div>
+
+  <!-- ===================== 学习通设置 ===================== -->
+  <div id="pane-xxt" hidden>
+    <fieldset>
+      <legend>监控</legend>
+      <label>轮询间隔（分钟，最小 1）</label>
+      <input type="number" id="pollMinutes" min="1" max="60">
+      <p class="hint">MV3 alarms 实际下限约 1 分钟。签到一般持续数分钟，来得及。</p>
+      <div class="ck"><input type="checkbox" id="autoSign"><span>自动签到（普通 / 位置 / 手势 / 签到码；二维码、滑块、拍照一律转人工提醒）</span></div>
+      <div class="ck"><input type="checkbox" id="notifyHomework"><span>作业提醒（新作业上线 + 截止不足 24 小时；只提醒，不答题不提交）</span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>签到位置</legend>
+      <p class="hint">教师未指定位置时，用下面默认位置签到。可直接在地图上点选（marker 可拖动微调）。</p>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+        <label style="margin:0;">底图</label>
+        <select id="tileSource" style="padding:4px 8px;border:1px solid #d1d5db;border-radius:6px;background:transparent;color:inherit;">
+          <option value="amap">高德（国内快）</option>
+          <option value="osm">OpenStreetMap</option>
+        </select>
+        <span class="hint" style="margin:0;">默认川大江安校区，可平移/缩放找到你的常签到点</span>
+      </div>
+      <div id="map" style="height:340px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;"></div>
+      <label>位置描述（教师端可见）</label>
+      <input type="text" id="locationText" placeholder="四川大学江安校区">
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;"><label>纬度 latitude</label><input type="text" id="latitude" placeholder="30.5560"></div>
+        <div style="flex:1;"><label>经度 longitude</label><input type="text" id="longitude" placeholder="103.9890"></div>
+      </div>
+      <p class="hint" id="coordReadout">在地图上点击或拖动 marker 选点，经纬度会自动填入。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>飞书通知</legend>
+      <label>通道 1：本地中继 relay 地址（推荐）</label>
+      <input type="text" id="relayUrl" placeholder="http://127.0.0.1:8788">
+      <p class="hint">运行 relay/relay.mjs 后，通知经 lark-cli 机器人发到「秘书团」群。测试：http://127.0.0.1:8788/health 应返回 ok。</p>
+      <label>通道 2：群自定义机器人 webhook（备选）</label>
+      <input type="text" id="webhookUrl" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/...">
+      <p class="hint">relay 不可达时兜底。留空则只用 relay。</p>
+    </fieldset>
+
+    <div style="margin-top:16px;">
+      <button id="xxt-save">保存</button>
+      <button class="ghost" id="xxt-reset">恢复默认</button>
+      <span id="xxt-saved"></span>
+    </div>
+  </div>
+
+  <script src="../vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./ykt.js"></script>
+  <script type="module" src="./xxt.js"></script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.tabs button');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          var t = b.getAttribute('data-tab');
+          document.getElementById('pane-ykt').hidden = t !== 'ykt';
+          document.getElementById('pane-xxt').hidden = t !== 'xxt';
+          // Leaflet 在隐藏容器里初始化会尺寸为 0，切换显示后触发一次 resize
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>学习助手</title>
+  <style>
+    :root { --accent: #4F46E5; --ok: #16A34A; --off: #9CA3AF; color-scheme: light dark; }
+    * { box-sizing: border-box; margin: 0; }
+    body { width: 340px; padding: 12px 14px; font: 13px/1.6 "Segoe UI", "PingFang SC", system-ui, sans-serif; color: #1F2937; }
+    h1 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.ok, .dot.on { background: var(--ok); }
+    .dot.off { background: var(--off); }
+    .dot.warn { background: #D97706; }
+    .tabs { display: flex; gap: 6px; margin: 10px 0 4px; }
+    .tabs button { flex: 1; padding: 6px 8px; border: 1px solid #D1D5DB; border-radius: 8px; background: #F3F4F6; cursor: pointer; font: inherit; color: inherit; }
+    .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    section { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E5E7EB; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin: 3px 0; }
+    .row .k { color: #6B7280; }
+    .muted { color: #6B7280; font-size: 12px; }
+    .list { margin-top: 6px; }
+    .list-item { padding: 6px 8px; background: #F3F4F6; border-radius: 6px; margin-top: 4px; }
+    button { font: inherit; padding: 5px 12px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; cursor: pointer; color: inherit; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:hover { filter: brightness(0.96); }
+    .switch { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    code { background: #F3F4F6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+    .btns .primary { grid-column: span 2; }
+    .btns .danger { grid-column: span 2; color: #DC2626; border-color: #FCA5A5; }
+    .logs { max-height: 120px; overflow: auto; margin-top: 8px; border-top: 1px solid #E5E7EB; padding-top: 6px; font-size: 11px; }
+    .logs div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lv-error { color: #DC2626; } .lv-warn { color: #D97706; } .lv-info { color: #6B7280; }
+    a { color: var(--accent); text-decoration: none; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1><span class="dot off" id="login-dot"></span>学习助手 <span class="muted" id="login-text">检测中…</span></h1>
+
+  <div class="tabs">
+    <button data-tab="ykt" class="active">雨课堂</button>
+    <button data-tab="xxt">学习通</button>
+  </div>
+
+  <!-- ===================== 雨课堂 ===================== -->
+  <div id="pane-ykt">
+    <section>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="monitor-toggle" /> 课程监视（轮询在课状态）</label>
+      </div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">正在上课</span><span id="onlesson-count">-</span></div>
+      <div class="list" id="onlesson-list"></div>
+    </section>
+
+    <section>
+      <div class="row"><span class="muted">课程列表</span><span id="course-count">-</span></div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">最近 WS 事件</span><span id="last-event">-</span></div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">课件题目缓存</span><span id="last-presentation">-</span></div>
+    </section>
+
+    <section>
+      <div class="row"><span class="muted">作业 / 考试</span><span id="hw-status">-</span></div>
+      <div class="list" id="hw-list"></div>
+    </section>
+
+    <section>
+      <div class="row"><span class="muted">待确认操作</span><span id="approval-count">无</span></div>
+      <div class="list" id="approval-list"></div>
+    </section>
+
+    <section>
+      <div class="row"><span class="muted">秘书团推送</span><span id="feishu-state">-</span></div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">中继（双向对话）</span><span id="relay-state">-</span></div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">接口健康</span><span id="health-state">-</span></div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">缓存题目 / 自动答题</span><span id="cache-count">-</span></div>
+      <div class="row" style="margin-top: 8px;"><span class="muted">错误日志</span><span id="error-count">-</span></div>
+      <div class="list" id="error-list"></div>
+    </section>
+
+    <section class="row">
+      <button id="test-notify">测试提醒</button>
+      <button class="primary" id="open-options">设置</button>
+    </section>
+  </div>
+
+  <!-- ===================== 学习通 ===================== -->
+  <div id="pane-xxt" hidden>
+    <div class="row" style="margin-top:10px;"><span class="k"><span id="dot" class="dot on"></span> 状态</span><span id="st-state">—</span></div>
+    <div class="row"><span class="k">上次巡检</span><span id="st-last">—</span></div>
+    <div class="row"><span class="k">监控课程</span><span id="st-courses">—</span></div>
+    <div class="row"><span class="k">签到尝试/成功</span><span id="st-sign">—</span></div>
+    <div class="row"><span class="k">连续失败</span><span id="st-breaker">—</span></div>
+    <div class="btns">
+      <button id="btn-run" class="primary">立即巡检</button>
+      <button id="btn-kill">停止监控</button>
+      <button id="btn-test">测试推送</button>
+      <button id="btn-log">导出日志</button>
+      <button id="btn-opt" style="grid-column: span 2;"><a href="#" id="link-opt">打开设置 →</a></button>
+    </div>
+    <div class="logs" id="logs"></div>
+  </div>
+
+  <script type="module" src="./ykt.js"></script>
+  <script type="module" src="./xxt.js"></script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.tabs button');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          var t = b.getAttribute('data-tab');
+          document.getElementById('pane-ykt').hidden = t !== 'ykt';
+          document.getElementById('pane-xxt').hidden = t !== 'xxt';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

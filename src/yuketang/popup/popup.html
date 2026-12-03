@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>雨课堂助手</title>
+  <style>
+    :root { --accent: #4F46E5; --ok: #16A34A; --off: #9CA3AF; }
+    * { box-sizing: border-box; margin: 0; }
+    body { width: 320px; padding: 14px 16px; font: 13px/1.6 "Segoe UI", "PingFang SC", system-ui, sans-serif; color: #1F2937; }
+    h1 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.ok { background: var(--ok); }
+    .dot.off { background: var(--off); }
+    section { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E5E7EB; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .muted { color: #6B7280; font-size: 12px; }
+    .list { margin-top: 6px; }
+    .list-item { padding: 6px 8px; background: #F3F4F6; border-radius: 6px; margin-top: 4px; }
+    button { font: inherit; padding: 5px 12px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:hover { filter: brightness(0.96); }
+    .switch { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    code { background: #F3F4F6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1><span class="dot off" id="login-dot"></span>雨课堂助手 <span class="muted" id="login-text">检测中…</span></h1>
+
+  <section>
+    <div class="row">
+      <label class="switch"><input type="checkbox" id="monitor-toggle" /> 课程监视（轮询在课状态）</label>
+    </div>
+    <div class="row" style="margin-top: 8px;">
+      <span class="muted">正在上课</span>
+      <span id="onlesson-count">-</span>
+    </div>
+    <div class="list" id="onlesson-list"></div>
+  </section>
+
+  <section>
+    <div class="row"><span class="muted">课程列表</span><span id="course-count">-</span></div>
+    <div class="row" style="margin-top: 8px;"><span class="muted">最近 WS 事件</span><span id="last-event">-</span></div>
+    <div class="row" style="margin-top: 8px;"><span class="muted">课件题目缓存</span><span id="last-presentation">-</span></div>
+  </section>
+
+  <section>
+    <div class="row"><span class="muted">作业 / 考试</span><span id="hw-status">-</span></div>
+    <div class="list" id="hw-list"></div>
+  </section>
+
+  <section>
+    <div class="row"><span class="muted">待确认操作</span><span id="approval-count">无</span></div>
+    <div class="list" id="approval-list"></div>
+  </section>
+
+  <section>
+    <div class="row"><span class="muted">秘书团推送</span><span id="feishu-state">-</span></div>
+    <div class="row" style="margin-top: 8px;"><span class="muted">中继（双向对话）</span><span id="relay-state">-</span></div>
+    <div class="row" style="margin-top: 8px;"><span class="muted">接口健康</span><span id="health-state">-</span></div>
+    <div class="row" style="margin-top: 8px;"><span class="muted">缓存题目 / 自动答题</span><span id="cache-count">-</span></div>
+    <div class="row" style="margin-top: 8px;"><span class="muted">错误日志</span><span id="error-count">-</span></div>
+    <div class="list" id="error-list"></div>
+  </section>
+
+  <section class="row">
+    <button id="test-notify">测试提醒</button>
+    <button class="primary" id="open-options">设置</button>
+  </section>
+
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

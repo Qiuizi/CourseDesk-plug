@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学习通助手 - 设置</title>
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<style>
+  body { max-width: 560px; margin: 24px auto; padding: 0 16px 40px; font: 14px/1.6 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 18px; } h2 { font-size: 14px; margin-top: 24px; }
+  label { display: block; margin: 10px 0 2px; font-weight: 600; }
+  input[type=text], input[type=number] { width: 100%; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font: inherit; background: transparent; color: inherit; }
+  .hint { font-size: 12px; color: #6b7280; margin: 2px 0 0; }
+  .ck { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-weight: 400; }
+  .ck input { width: auto; }
+  .btns { margin-top: 20px; display: flex; gap: 10px; }
+  button { padding: 8px 18px; border-radius: 6px; border: 1px solid #4f46e5; background: #4f46e5; color: #fff; cursor: pointer; font-size: 14px; }
+  button.ghost { background: transparent; color: inherit; border-color: #d1d5db; }
+  #saved { color: #16a34a; font-size: 13px; margin-left: 10px; }
+  fieldset { border: 1px solid #e5e7eb; border-radius: 8px; padding: 4px 14px 14px; margin-top: 12px; }
+  legend { font-size: 13px; font-weight: 600; padding: 0 6px; }
+</style>
+</head>
+<body>
+<h1>学习通助手 · 设置</h1>
+
+<h2>监控</h2>
+<label>轮询间隔（分钟，最小 1）</label>
+<input type="number" id="pollMinutes" min="1" max="60">
+<p class="hint">MV3 alarms 实际下限约 1 分钟。签到一般持续数分钟，来得及。</p>
+<div class="ck"><input type="checkbox" id="autoSign"><span>自动签到（普通 / 位置 / 手势 / 签到码；二维码、滑块、拍照一律转人工提醒）</span></div>
+<div class="ck"><input type="checkbox" id="notifyHomework"><span>作业提醒（新作业上线 + 截止不足 24 小时；只提醒，不答题不提交）</span></div>
+
+<h2>签到位置</h2>
+<p class="hint">教师未指定位置时，用下面默认位置签到。可直接在地图上点选（ marker 可拖动微调）。</p>
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+  <label style="margin:0;">底图</label>
+  <select id="tileSource" style="padding:4px 8px;border:1px solid #d1d5db;border-radius:6px;background:transparent;color:inherit;">
+    <option value="amap">高德（国内快）</option>
+    <option value="osm">OpenStreetMap</option>
+  </select>
+  <span class="hint" style="margin:0;">默认川大江安校区，可平移/缩放找到你的常签到点</span>
+</div>
+<div id="map" style="height:340px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;"></div>
+<label>位置描述（教师端可见）</label>
+<input type="text" id="locationText" placeholder="四川大学江安校区">
+<div style="display:flex;gap:10px;">
+  <div style="flex:1;"><label>纬度 latitude</label><input type="text" id="latitude" placeholder="30.5560"></div>
+  <div style="flex:1;"><label>经度 longitude</label><input type="text" id="longitude" placeholder="103.9890"></div>
+</div>
+<p class="hint" id="coordReadout">在地图上点击或拖动 marker 选点，经纬度会自动填入。</p>
+
+<h2>飞书通知</h2>
+<fieldset>
+  <legend>通道 1：本地中继（推荐）</legend>
+  <label>relay 地址</label>
+  <input type="text" id="relayUrl" placeholder="http://127.0.0.1:8788">
+  <p class="hint">运行 relay/relay.mjs（或开机自启）后，通知经 lark-cli 机器人发到「秘书团」群。测试：浏览器访问 http://127.0.0.1:8788/health 应返回 ok。</p>
+</fieldset>
+<fieldset>
+  <legend>通道 2：群自定义机器人 webhook（备选）</legend>
+  <label>webhook 地址</label>
+  <input type="text" id="webhookUrl" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/...">
+  <p class="hint">relay 不可达时兜底。留空则只用 relay。</p>
+</fieldset>
+
+<div class="btns">
+  <button id="save">保存</button>
+  <button class="ghost" id="reset">恢复默认</button>
+  <span id="saved"></span>
+</div>
+
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script src="options.js" type="module"></script>
+</body>
+</html>

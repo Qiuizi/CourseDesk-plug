@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学习通助手</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 300px; margin: 0; padding: 12px; font: 13px/1.5 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.on { background: #16a34a; } .dot.off { background: #9ca3af; } .dot.warn { background: #d97706; }
+  .row { display: flex; justify-content: space-between; margin: 3px 0; }
+  .row .k { color: #6b7280; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  button { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; background: transparent; cursor: pointer; font-size: 12px; color: inherit; }
+  button:hover { background: rgba(127,127,127,.12); }
+  button.primary { grid-column: span 2; background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  button.danger { grid-column: span 2; color: #dc2626; border-color: #fca5a5; }
+  .logs { max-height: 120px; overflow: auto; margin-top: 8px; border-top: 1px solid #e5e7eb; padding-top: 6px; font-size: 11px; }
+  .logs div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lv-error { color: #dc2626; } .lv-warn { color: #d97706; } .lv-info { color: #6b7280; }
+  a { color: #4f46e5; text-decoration: none; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1><span id="dot" class="dot on"></span>学习通助手</h1>
+<div class="row"><span class="k">状态</span><span id="st-state">—</span></div>
+<div class="row"><span class="k">上次巡检</span><span id="st-last">—</span></div>
+<div class="row"><span class="k">监控课程</span><span id="st-courses">—</span></div>
+<div class="row"><span class="k">签到尝试/成功</span><span id="st-sign">—</span></div>
+<div class="row"><span class="k">连续失败</span><span id="st-breaker">—</span></div>
+<div class="btns">
+  <button id="btn-run" class="primary">立即巡检</button>
+  <button id="btn-kill">停止监控</button>
+  <button id="btn-test">测试推送</button>
+  <button id="btn-log">导出日志</button>
+  <button id="btn-opt" style="grid-column: span 2;"><a href="#" id="link-opt">打开设置 →</a></button>
+</div>
+<div class="logs" id="logs"></div>
+<script src="popup.js" type="module"></script>
+</body>
+</html>

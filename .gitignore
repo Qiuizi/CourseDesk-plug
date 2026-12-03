@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# build cache
+*.log
+npm-debug.log*
+
+# relay runtime state (logs / tokens / queue) — do not commit
+relay/**/relay.log
+relay/**/state.json
+relay/**/logs/
+*.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

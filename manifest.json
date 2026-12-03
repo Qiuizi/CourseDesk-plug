@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "雨课堂 + 学习通 助手",
+  "version": "0.2.0",
+  "description": "雨课堂课程监视/随堂答题 + 学习通签到/作业提醒，合并版。个人学习辅助工具。",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "notifications", "alarms", "tabs"],
+  "host_permissions": [
+    "*://*.yuketang.cn/*",
+    "https://*.chaoxing.com/*",
+    "https://open.feishu.cn/*",
+    "https://api.deepseek.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.yuketang.cn/lesson/fullscreen/v3/*"],
+      "js": ["dist/content/ykt-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.yuketang.cn/*"],
+      "js": ["dist/content/ykt-toast.js", "dist/content/ykt-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "dist/popup/popup.html",
+    "default_title": "学习助手（雨课堂 + 学习通）"
+  },
+  "options_page": "dist/options/options.html",
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
