@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "雨课堂 + 学习通 助手",
-  "version": "0.2.0",
-  "description": "雨课堂课程监视/随堂答题 + 学习通签到/作业提醒，合并版。个人学习辅助工具。",
+  "name": "CourseDesk 插件版（雨课堂 + 学习通）",
+  "version": "0.2.1",
+  "description": "CourseDesk 浏览器插件版：雨课堂课程监视/随堂答题 + 学习通签到/作业提醒，合并为一个 MV3 扩展。",
   "minimum_chrome_version": "114",
   "permissions": ["storage", "notifications", "alarms", "tabs"],
   "host_permissions": [
@@ -32,7 +32,7 @@
   ],
   "action": {
     "default_popup": "dist/popup/popup.html",
-    "default_title": "学习助手（雨课堂 + 学习通）"
+    "default_title": "CourseDesk 插件版"
   },
   "options_page": "dist/options/options.html",
   "icons": {
