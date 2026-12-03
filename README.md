@@ -1,5 +1,7 @@
 # CourseDesk-plug（雨课堂 × 学习通 浏览器插件版）
 
+> 桌面版：[**CourseDesk**](https://github.com/Qiuizi/CourseDesk) · 插件版：[**CourseDesk-plug**](https://github.com/Qiuizi/CourseDesk-plug) · [下载 Release](https://github.com/Qiuizi/CourseDesk-plug/releases) · [更新日志](CHANGELOG.md) · License: MIT
+
 CourseDesk 的**浏览器扩展版**：把 `yuketang_plugin`（雨课堂）与 `XueXiTongPlugin`（学习通，仅系统 A 的扩展部分；系统 B 的油猴刷课脚本 `course-bot/xxt-course.user.js` 不并入）合并为一个 MV3 扩展。
 桌面/工作台版见 [Qiuizi/CourseDesk](https://github.com/Qiuizi/CourseDesk)。
 
@@ -44,3 +46,7 @@ Chrome / Edge → 扩展管理 → 打开「开发者模式」→「加载已解
 - `tsc --noEmit` 通过（类型检查 0 错误）。
 - `dist/background.js` 以 chrome 桩加载：2 个 onMessage / 2 个 onAlarm / 2 个 onInstalled / 2 个 onStartup 监听器全部注册成功；`xxt getStatus` 正确返回；`ykt GET_STATUS` 走真实接口（401 = 无登录态）。
 - 合并弹窗/设置页所有 JS 引用的元素 id 均能在对应 HTML 中找到（无缺失）。
+
+## License
+
+[MIT](LICENSE) © 2026 Qiuizi。个人本地测试用途：只操作自己的账号、只在自己的机器上跑、不对外提供服务。
