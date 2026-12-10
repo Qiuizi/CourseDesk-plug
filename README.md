@@ -1,5 +1,13 @@
 # CourseDesk-plug（雨课堂 × 学习通 浏览器插件版）
 
+> ⚠️ **本仓库已归档（archived / 只读）。** 插件版已收拢进主仓库 **CourseDesk** 的 [`extension/`](https://github.com/Qiuizi/CourseDesk/tree/main/extension) 目录，统一维护、随主仓库一起发版。
+> - 最新插件（MV3，零构建）：<https://github.com/Qiuizi/CourseDesk/tree/main/extension>
+> - 下载 `CourseDesk-plug-*.zip`：<https://github.com/Qiuizi/CourseDesk/releases>
+> - 桌面版：<https://github.com/Qiuizi/CourseDesk>
+>
+> 本仓库保留作历史存档，不再更新。
+
+
 > 桌面版：[**CourseDesk**](https://github.com/Qiuizi/CourseDesk) · 插件版：[**CourseDesk-plug**](https://github.com/Qiuizi/CourseDesk-plug) · [下载 Release](https://github.com/Qiuizi/CourseDesk-plug/releases) · [更新日志](CHANGELOG.md) · License: MIT
 
 CourseDesk 的**浏览器扩展版**：把 `yuketang_plugin`（雨课堂）与 `XueXiTongPlugin`（学习通，仅系统 A 的扩展部分；系统 B 的油猴刷课脚本 `course-bot/xxt-course.user.js` 不并入）合并为一个 MV3 扩展。
